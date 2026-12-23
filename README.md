@@ -226,17 +226,3 @@ dockhand/
 
 ---
 
-## Roadmap
-
-Items not built in the current code:
-
-- [ ] Multi-user / team access — services are scoped to a single `user_id` with no sharing
-- [ ] Custom domains — only `<slug>.<BASE_DOMAIN>` is supported; no CNAME / custom domain flow
-- [ ] TLS certificate provisioning — `TLS_ENABLED` switches Traefik to `websecure` but Let's Encrypt / ACME config is not in this repo
-- [ ] Log retention / pruning — `service_logs` and `deployment_logs` grow without a cleanup job
-- [ ] Dependency-level build caching — Docker layer caching only helps repeat builds of the same commit. The generated Dockerfile copies the whole source before running the build command, so any code change reinstalls dependencies. Splitting the dependency install into its own layer would extend the cache to normal code changes.
-- [ ] Deploy preview URLs — no branch-preview or PR-based deployment path
-- [ ] Per-service deploy strategy — zero-downtime overlap is the only mode; no stop-then-start option for single-instance apps
-- [ ] Orphan tracking — `container_name` is saved only after the health check passes, so a worker crash mid-deploy can leave an untracked container
-
----
